@@ -85,6 +85,16 @@ def mobility_trend(df):
     df = df.set_index("timestamp")
     return df["fare"].resample("10s").sum()
 
+def traffic_per_window(df):
+    if df.empty:
+        return None
+
+    df['timestamp'] = pd.to_datetime(df['timestamp'])
+
+    return df.set_index('timestamp') \
+        .resample('1min') \
+        .size()
+
 # ===================
 # ANOMALY DETECTION
 # ===================
